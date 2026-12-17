@@ -1,0 +1,111 @@
+name: AndesFest CI/CD
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+env:
+  WRANGLER_SEND_METRICS: 'false'
+  WRANGLER_HIDE_BANNER: 'true'
+  TZ: America/Lima
+
+jobs:
+  ci:
+    name: Pruebas y compilación
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: 24
+          cache: npm
+      - name: Instalar dependencias
+        run: npm ci
+      - name: Validar TypeScript
+        run: npm run test:types
+      - name: Pruebas unitarias
+        run: npm run test:unit
+      - name: Pruebas de integración
+        run: npm run test:integration
+      - name: Compilar frontend y Worker
+        run: npm run build
+        env:
+          CLOUDFLARE_ENV: web
+      - name: Guardar compilación
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: andesfest-web
+          path: dist/
+          include-hidden-files: true
+          if-no-files-found: error
+          retention-days: 7
+
+  deploy:
+    name: Publicar en Cloudflare
+    needs: ci
+    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+    concurrency: andesfest-web
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          name: andesfest-web
+          path: dist
+      - name: Comprobar destino y revisión de main
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          test "$(gh api repos/$GITHUB_REPOSITORY/commits/main --jq .sha)" = "$GITHUB_SHA"
+          jq -e '.name=="andesfest-web" and .workers_dev==true and .vars.APP_MODE=="preview" and .d1_databases[0].database_name=="andesfest-web-db" and .r2_buckets[0].bucket_name=="andesfest-web-media"' dist/andesfest_local/wrangler.json
+      - name: Desplegar andesfest-web
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ vars.CLOUDFLARE_ACCOUNT_ID }}
+        run: |
+          : "${CLOUDFLARE_API_TOKEN:?Falta el secreto de Cloudflare}"
+          : "${CLOUDFLARE_ACCOUNT_ID:?Falta el identificador de cuenta}"
+          ./node_modules/.bin/wrangler deploy --config dist/andesfest_local/wrangler.json
+
+  verify:
+    name: Verificar web y API
+    needs: deploy
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          name: andesfest-web
+          path: dist
+      - name: Verificar la versión publicada y el catálogo
+        run: |
+          url=https://andesfest-web.beto-diaz-27.workers.dev
+          asset=$(grep -oE '/assets/index-[^"]+\.js' dist/client/index.html | head -1)
+          test -n "$asset"
+          for n in {1..10}; do
+            if curl -fsS --max-time 8 "$url/" | grep -Fq "$asset" &&
+               curl -fsS --max-time 8 "$url/api/v1/products" | jq -e 'type=="array" and length>0'; then
+              echo "Versión verificada en $url"
+              echo "Catálogo disponible · $asset"
+              exit 0
+            fi
+            sleep 5
+          done
+          exit 1
+

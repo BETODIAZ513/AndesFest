@@ -1,5 +1,5 @@
 # Asistencia al artesano y al comprador
-Rama 001-asistencia-artesanal · Alcance aprobado para desarrollo por el usuario. Estas historias se aplican a la ampliación del sistema existente.
+Rama 001-asistencia-artesanal · Historias propuestas para la ampliación del sistema existente.
 
 ## Historias y aceptación
 - HU1 · P1. Como artesano quiero recuperar una portada oscura. Al solicitar la mejora puedo comparar la imagen con el original, descartarla sin cambios o elegir la copia. No se generan objetos ni se publica automáticamente.

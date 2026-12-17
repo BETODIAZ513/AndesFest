@@ -1,3 +1,4 @@
+import { Forecast, DescriptionHelp } from '../Assistance'
 import { Photo } from '../Photo'
 import { useState, type FormEvent } from 'react'
 import { Link, useNavigate, useParams } from 'react-router-dom'
@@ -68,6 +69,7 @@ export function Seller() {
             Reportes
           </Link>
         </div>
+        <Forecast />
         {point && (
           <div className="callout row apart wrap">
             <div>
@@ -277,6 +279,7 @@ function ProductForm({ p }: { p?: Product }) {
     selection = useSelection()
   const [photo, setPhoto] = useState(p?.photo || '/piezas/wayra.jpg'),
     [extra, extras] = useState<string[]>(p ? JSON.parse(p.extra) : [])
+  const [description, setDescription] = useState(p?.description || '')
   const [revision] = useState(p?.revision)
   const [saving, setSaving] = useState(false),
     [coverBusy, setCoverBusy] = useState(false)
@@ -343,9 +346,11 @@ function ProductForm({ p }: { p?: Product }) {
               minLength={8}
               maxLength={1400}
               required
-              defaultValue={p?.description}
+              value={description}
+              onChange={(e) => setDescription(e.target.value)}
             />
           </label>
+          <DescriptionHelp draft={description} apply={setDescription} />
           <label>
             Materiales y medidas
             <textarea name="details" maxLength={1100} defaultValue={p?.details} />
@@ -393,6 +398,7 @@ function ProductForm({ p }: { p?: Product }) {
         <div className="card stack pad">
           <h3>Foto de portada</h3>
           <PhotoPicker
+            enhance
             value={photo}
             onChange={setPhoto}
             busy={coverBusy}

@@ -316,6 +316,7 @@ export function Storefront() {
     </Remote>
   )
 }
+import { Questions } from '../Assistance'
 export function Detail() {
   const { id } = useParams()
   const query = useData<Product>('/products/' + id)
@@ -411,6 +412,7 @@ function ProductDetail({ p }: { p: Product }) {
               {p.stock ? 'Agregar a la bolsa' : 'Agotado'}
             </Button>
           )}
+          <Questions id={p.id} />
           {points?.length ? (
             <Link
               className="callout inline"

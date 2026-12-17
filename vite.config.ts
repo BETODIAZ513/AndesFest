@@ -3,12 +3,14 @@ import react from '@vitejs/plugin-react'
 import { cloudflare } from '@cloudflare/vite-plugin'
 
 const e2e = process.env.ANDESFEST_E2E_STATE
+const localAI = !process.env.CLOUDFLARE_ENV && process.env.ANDESFEST_AI === '1'
 const cloud = process.env.CLOUDFLARE_ENV === 'desarrollo'
 export default defineConfig({
   plugins: [
     react(),
     cloudflare({
-      remoteBindings: cloud,
+      remoteBindings: cloud || localAI,
+      config: localAI ? { ai: { binding: 'AI', remote: true } } : undefined,
       persistState: e2e ? { path: e2e } : cloud ? { path: '.wrangler/state-desarrollo' } : true,
       inspectorPort: false,
     }),

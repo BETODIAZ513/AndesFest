@@ -24,6 +24,7 @@
   "triggers": { "crons": ["* * * * *"] },
   "env": {
     "web": {
+      "ai": { "binding": "AI" },
       "name": "andesfest-web",
       "workers_dev": true,
       "preview_urls": false,
@@ -41,6 +42,7 @@
       "r2_buckets": [{ "binding": "MEDIA", "bucket_name": "andesfest-web-media" }]
     },
     "desarrollo": {
+      "ai": { "binding": "AI", "remote": true },
       "name": "andesfest-dev-web",
       "workers_dev": false,
       "preview_urls": false,

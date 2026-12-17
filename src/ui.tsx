@@ -282,7 +282,9 @@ export function ActivityCard({ a }: { a: Activity }) {
     </article>
   )
 }
+import { PhotoHelp } from './Assistance'
 export function PhotoPicker({
+  enhance,
   value,
   onChange,
   busy,
@@ -290,6 +292,7 @@ export function PhotoPicker({
   disabled,
 }: {
   value: string
+  enhance?: boolean
   onChange: (p: string) => void
   busy: boolean
   setBusy: (on: boolean) => void
@@ -318,6 +321,7 @@ export function PhotoPicker({
       <div className="crop">
         <Photo src={value} alt="Foto seleccionada" />
       </div>
+      {enhance && <PhotoHelp key={value} src={value} disabled={busy || disabled} save={upload} />}
       <div className="photos">
         {pictures.slice(0, 7).map((url, i) => (
           <button

@@ -18,7 +18,9 @@ const listing = z.object({
   status: z.enum(['draft', 'pending']),
   revision: z.number().int().optional(),
 })
+import { assistance } from './assistance'
 export const catalog = new Hono<AppEnv>()
+catalog.route('/', assistance)
 catalog.get('/selection', async (c) => c.json(await selection(c.get('db'), c.get('ports').cache)))
 catalog.get('/products', async (c) => {
   const { q, seller, category, min, max } = c.req.query()

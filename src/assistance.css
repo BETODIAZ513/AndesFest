@@ -1,0 +1,75 @@
+.assist {
+  display: grid;
+  gap: 12px;
+  background: #fbf6ec;
+  border: 1px solid #eadcc5;
+  border-radius: 16px;
+  padding: 16px;
+  color: #342a27;
+  font-size: 14px;
+  line-height: 1.5;
+  min-width: 0;
+}
+.assist > div {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.assist button,
+.assist > div > span {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  justify-self: start;
+  font: inherit;
+  font-weight: 700;
+  color: #783828;
+  background: white;
+  border: 1px solid #e4cfbb;
+  border-radius: 12px;
+  padding: 8px 12px;
+}
+.assist button:hover {
+  background: #f4e6d6;
+}
+.assist button:disabled {
+  opacity: 0.65;
+}
+.assist svg {
+  width: 18px;
+  height: 18px;
+}
+.assist a {
+  color: #743324;
+  font-weight: 700;
+}
+.assist output:empty {
+  display: none;
+}
+.assist output {
+  overflow-wrap: anywhere;
+}
+.assist .comparison {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+}
+.comparison figure {
+  margin: 0;
+  text-align: center;
+}
+.comparison img {
+  width: 100%;
+  aspect-ratio: 1;
+  object-fit: contain;
+  border-radius: 10px;
+  background: white;
+}
+.assist.projection {
+  padding: 22px;
+}
+.assist.projection h3 {
+  margin: 0;
+}
+.assist.projection small {
+  font-size: 14px;
+}

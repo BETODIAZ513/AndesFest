@@ -22,6 +22,11 @@ export default defineConfig({
     command:
       'npx wrangler d1 migrations apply DB --local --config wrangler.jsonc --persist-to ' +
       state +
+      (process.env.ANDESFEST_SALES_SAMPLE === '1'
+        ? ' && npx wrangler d1 execute DB --local --config wrangler.jsonc --persist-to ' +
+          state +
+          ' --file tests/e2e/ventas-ejemplo.sql'
+        : '') +
       ' && npx vite --host 127.0.0.1 --port 5186 --strictPort',
     env: {
       ANDESFEST_E2E_STATE: state,

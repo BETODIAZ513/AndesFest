@@ -245,6 +245,32 @@
   padding: 10px 17px;
   min-height: 40px;
 }
+.craft-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 28px;
+}
+.craft-links a {
+  padding: 9px 11px;
+  border-radius: 24px;
+  border: 1px solid var(--line);
+  background: var(--sand);
+  font-size: 14px;
+  font-weight: 700;
+}
+.craft-links a:hover,
+.craft-links a:focus-visible {
+  background: var(--purple);
+  color: white;
+}
+.related {
+  margin-top: 56px;
+}
+.catalog-grid .crop,
+.product-detail .crop:has(img[src$=".webp"]) {
+  aspect-ratio: 1;
+}
 .feature-grid {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));

@@ -9,6 +9,7 @@
     "db:cloud": "wrangler d1 migrations apply DB --config wrangler.tareas.jsonc --remote",
     "cf:types": "wrangler types worker/bindings.d.ts --env-interface AndesfestBindings --config wrangler.jsonc --include-runtime=false --include-main-module=false && wrangler types worker/jobs-bindings.d.ts --env-interface JobBindings --config wrangler.tareas.jsonc --include-runtime=false --include-main-module=false",
     "db:local": "wrangler d1 migrations apply DB --local",
+    "db:coleccion": "wrangler d1 execute DB --config wrangler.jsonc --local --file seeds/coleccion.sql",
     "build": "tsc -b && vite build",
     "test": "vitest run",
     "test:unit": "vitest run tests/unit",

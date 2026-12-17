@@ -22,6 +22,8 @@ export function Home() {
     events = useData<Activity[]>('/events')
   const fair = events.data?.find((e) => e.kind === 'feria')
   const selected = products.data?.find((p) => p.id === 'wayra')
+  const categories = useSelection().data?.categories.filter((c) => c.scope === 'product')
+  const collection = products.data?.slice(4, 16)
   return (
     <div className="home">
       <section className="hero">
@@ -72,6 +74,15 @@ export function Home() {
           </div>
           <Forward to="/artesanias">Ver todo el catálogo</Forward>
         </div>
+        {categories && categories.length > 0 && (
+          <nav className="craft-links" aria-label="Explorar por categoría">
+            {categories.map((c) => (
+              <Link key={c.id} to={'/artesanias?category=' + c.id}>
+                {c.name}
+              </Link>
+            ))}
+          </nav>
+        )}
         <Remote query={products}>
           {(list) =>
             list.length ? (
@@ -109,6 +120,22 @@ export function Home() {
           <Photo loading="lazy" src={fair.photo} alt={fair.place} />
         </section>
       )}
+      {collection && collection.length > 0 && (
+        <section>
+          <div className="section-head">
+            <div>
+              <h2>De los talleres de Ayacucho</h2>
+              <p className="muted">Conoce las piezas, sus materiales y a quienes las elaboran.</p>
+            </div>
+            <Forward to="/artesanias">Explorar todas las piezas</Forward>
+          </div>
+          <div className="catalog-grid">
+            {collection.map((p) => (
+              <ProductCard key={p.id} p={p} />
+            ))}
+          </div>
+        </section>
+      )}
     </div>
   )
 }
@@ -123,6 +150,7 @@ export function Catalog() {
     if (v) params.set(key, v)
     else params.delete(key)
     set(params, { replace: true })
+    if (key === 'page') window.scrollTo({ top: 0, behavior: 'instant' })
   }
   const search = new URLSearchParams(filter)
   for (const price of ['min', 'max'])
@@ -198,8 +226,9 @@ export function Catalog() {
           <>
             <div className="row apart toolbar">
               <strong>
+                {(hasNext || page > 1) && `Página ${page} · `}
                 {rows.length} {rows.length === 1 ? 'pieza' : 'piezas'}
-                {(hasNext || page > 1) && ` · Página ${page}`}
+                {(hasNext || page > 1) && ' en esta página'}
               </strong>
               <button className="textlink" onClick={() => set({})}>
                 Limpiar filtros
@@ -330,6 +359,9 @@ function ProductDetail({ p }: { p: Product }) {
     [active, setActive] = useState(p.photo)
   const photos = [p.photo, ...(JSON.parse(p.extra) as string[])]
   const points = useSelection().data?.points.filter((x) => x.artisan === p.seller && x.pickup)
+  const related = useData<Product[]>('/products?category=' + p.category)
+    .data?.filter((item) => item.id !== p.id && item.stock > 0)
+    .slice(0, 3)
   function buy() {
     if (!user) {
       nav('/iniciar-sesion?seguir=/piezas/' + p.id)
@@ -429,6 +461,19 @@ function ProductDetail({ p }: { p: Product }) {
           )}
         </div>
       </div>
+      {related && related.length > 0 && (
+        <section className="related">
+          <div className="section-head">
+            <h2>También te puede gustar</h2>
+            <Forward to={'/artesanias?category=' + p.category}>Ver {p.category_name}</Forward>
+          </div>
+          <div className="catalog-grid">
+            {related.map((item) => (
+              <ProductCard key={item.id} p={item} />
+            ))}
+          </div>
+        </section>
+      )}
     </section>
   )
 }

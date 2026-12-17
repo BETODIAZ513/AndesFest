@@ -15,6 +15,8 @@ npm run dev
 
 Abre [AndesFest local](http://127.0.0.1:5173). El arranque aplica las migraciones a D1 local. Los perfiles de ejemplo están en [/perfiles](http://127.0.0.1:5173/perfiles). El entorno de desarrollo remoto requiere permisos en la cuenta de Cloudflare correspondiente.
 
+Para ampliar la base local después de aplicar las migraciones, ejecuta `npm run db:coleccion`. Añade 48 productos ficticios con imágenes ilustrativas generadas por IA y cinco categorías. Puede repetirse sin restablecer existencias ni sustituir fichas editadas.
+
 ## Pruebas
 
 | Comando | Alcance |

@@ -32,7 +32,7 @@ export interface Filters {
   min?: number
   max?: number
 }
-export function search(db: DB, { q = '', seller, category, min, max }: Filters) {
+export function search(db: DB, { q = '', seller, category, min, max }: Filters, page?: number) {
   const values: (number | string)[] = [],
     where = ['1=1']
   if (q.trim()) {
@@ -57,8 +57,10 @@ export function search(db: DB, { q = '', seller, category, min, max }: Filters) 
   }
   return db.list<Product>(
     `SELECT * FROM catalog WHERE ${where.join(' AND ')}
- ORDER BY CASE id WHEN 'wayra' THEN 0 WHEN 'quinua' THEN 1 WHEN 'festivo' THEN 2 WHEN 'manta' THEN 3 ELSE 4 END,updated DESC,name`,
-    ...values
+ ORDER BY CASE id WHEN 'wayra' THEN 0 WHEN 'quinua' THEN 1 WHEN 'festivo' THEN 2 WHEN 'manta' THEN 3 ELSE 4 END,updated DESC,name,id LIMIT ? OFFSET ?`,
+    ...values,
+    page ? 25 : 24,
+    ((page ?? 1) - 1) * 24
   )
 }
 

@@ -119,6 +119,7 @@ export function Catalog() {
   const get = (key: string) => filter.get(key) ?? ''
   const update = (key: string, v: string) => {
     const params = new URLSearchParams(filter)
+    if (key !== 'page') params.delete('page')
     if (v) params.set(key, v)
     else params.delete(key)
     set(params, { replace: true })
@@ -126,7 +127,10 @@ export function Catalog() {
   const search = new URLSearchParams(filter)
   for (const price of ['min', 'max'])
     if (search.has(price)) search.set(price, String(Math.round(Number(search.get(price)) * 100)))
-  const products = useData<Product[]>('/products?' + search)
+  const requested = Number(get('page'))
+  const page = Number.isInteger(requested) && requested > 0 && requested <= 100000 ? requested : 1
+  search.set('page', String(page))
+  const products = useData<{ items: Product[]; hasNext: boolean }>('/products?' + search)
   return (
     <Page
       title="Catálogo de artesanías"
@@ -190,11 +194,12 @@ export function Catalog() {
         </label>
       </div>
       <Remote query={products}>
-        {(rows) => (
+        {({ items: rows, hasNext }) => (
           <>
             <div className="row apart toolbar">
               <strong>
                 {rows.length} {rows.length === 1 ? 'pieza' : 'piezas'}
+                {(hasNext || page > 1) && ` · Página ${page}`}
               </strong>
               <button className="textlink" onClick={() => set({})}>
                 Limpiar filtros
@@ -236,6 +241,16 @@ export function Catalog() {
                   Ver todas
                 </Button>
               </Empty>
+            )}
+            {(page > 1 || hasNext) && (
+              <nav className="actions" aria-label="Páginas de artesanías">
+                {page > 1 && (
+                  <Button className="outline" onClick={() => update('page', String(page - 1))}>
+                    Anterior
+                  </Button>
+                )}
+                {hasNext && <Button onClick={() => update('page', String(page + 1))}>Siguiente</Button>}
+              </nav>
             )}
           </>
         )}

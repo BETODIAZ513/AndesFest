@@ -22,15 +22,19 @@ export const catalog = new Hono<AppEnv>()
 catalog.get('/selection', async (c) => c.json(await selection(c.get('db'), c.get('ports').cache)))
 catalog.get('/products', async (c) => {
   const { q, seller, category, min, max } = c.req.query()
-  return c.json(
-    await search(c.get('db'), {
+  const page = z.coerce.number().int().min(1).max(100000).optional().parse(c.req.query('page'))
+  const rows = await search(
+    c.get('db'),
+    {
       q,
       seller,
       category,
       min: min ? cost.parse(Number(min)) : undefined,
       max: max ? cost.parse(Number(max)) : undefined,
-    })
+    },
+    page
   )
+  return c.json(page ? { items: rows.slice(0, 24), hasNext: rows.length > 24 } : rows)
 })
 catalog.get('/products/:id', async (c) => {
   const key = ref.parse(c.req.param('id')),

@@ -110,3 +110,20 @@ it('RF-10 · Incluso con la ficha en caché se lee el stock vigente de D1', asyn
   await db.run("UPDATE products SET stock=0 WHERE id='wayra'")
   expect(await visitor.get('/products/wayra')).toMatchObject({ stock: 0 })
 })
+
+it('RF-06 · Pagina sin duplicar piezas, conserva el filtro y limita la consulta pública', async () => {
+  const client = new Client()
+  await db.run(`WITH RECURSIVE seq(n) AS (SELECT 1 UNION ALL SELECT n+1 FROM seq WHERE n<26)
+    INSERT INTO products(id,seller,category,name,description,photo,price,stock,status)
+    SELECT 'pag'||n,'killa','fibras','Muestra paginada','Test','/piezas/wayra.jpg',1000,1,'published' FROM seq`)
+  const path = '/products?q=paginada&page='
+  const a = await client.get<{ items: Product[]; hasNext: boolean }>(path + '1')
+  const b = await client.get<{ items: Product[]; hasNext: boolean }>(path + '2')
+  expect(a.items).toHaveLength(24)
+  expect(a.hasNext).toBe(true)
+  expect(b.items).toHaveLength(2)
+  expect(b.hasNext).toBe(false)
+  expect(new Set([...a.items, ...b.items].map((p) => p.id)).size).toBe(26)
+  expect(await client.get('/products')).toHaveLength(24)
+  await client.get(path + '0', 400)
+})

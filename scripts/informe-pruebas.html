@@ -1,0 +1,740 @@
+<!doctype html>
+<html lang="es-PE">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Andesfest · Resultados de pruebas</title>
+    <style>
+      :root {
+        font-family: 'Segoe UI', system-ui, sans-serif;
+        color: #202f2c;
+        background: #f8f8f4;
+        --green: #096550;
+        --line: #dce3de;
+        --muted: #54645f;
+        --red: #9f342a;
+        --clay: #ae4f2d;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+      }
+      main,
+      .nav {
+        width: min(1130px, 92%);
+        margin: auto;
+      }
+      main {
+        padding: 35px 0 46px;
+      }
+      header {
+        background: #143c35;
+        color: white;
+      }
+      .nav,
+      .row,
+      .tools,
+      .metrics,
+      .legend {
+        display: flex;
+        gap: 15px;
+        align-items: center;
+        flex-wrap: wrap;
+      }
+      .nav,
+      .row {
+        justify-content: space-between;
+      }
+      .nav {
+        min-height: 72px;
+        font-size: 14px;
+      }
+      .brand {
+        font-weight: 800;
+        letter-spacing: -0.9px;
+        font-size: 25px;
+        display: flex;
+        align-items: center;
+        gap: 11px;
+      }
+      .nav svg {
+        width: 35px;
+        height: 35px;
+        color: #f4b874;
+      }
+      .pattern {
+        height: 5px;
+        background: repeating-linear-gradient(
+          120deg,
+          #cd653b 0 18px,
+          #ecad6b 18px 36px,
+          #9cc8ad 36px 54px,
+          #307368 54px 72px
+        );
+      }
+      h1,
+      h2,
+      p {
+        margin: 0;
+      }
+      h1 {
+        font-size: clamp(26px, 3.1vw, 40px);
+        letter-spacing: -0.04em;
+        line-height: 1.12;
+      }
+      h2 {
+        font-size: 21px;
+        letter-spacing: -0.03em;
+      }
+      .overline {
+        font-size: 12px;
+        font-weight: 700;
+        letter-spacing: 0.13em;
+        color: var(--clay);
+        text-transform: uppercase;
+        margin-bottom: 9px;
+      }
+      .muted,
+      p {
+        color: var(--muted);
+        font-size: 14px;
+        line-height: 1.55;
+      }
+      .intro {
+        margin: 12px 0 24px;
+      }
+      button,
+      a,
+      select,
+      input {
+        font: inherit;
+      }
+      button,
+      select,
+      input {
+        background: white;
+        color: inherit;
+        border: 1px solid #cbd5cf;
+        padding: 10px 14px;
+        border-radius: 8px;
+        font-size: 14px;
+      }
+      button,
+      select {
+        cursor: pointer;
+      }
+      button:hover,
+      a:hover {
+        background: #eaf3ec;
+      }
+      button[aria-pressed='true'] {
+        color: white;
+        background: var(--green);
+        border-color: var(--green);
+      }
+      a {
+        color: var(--green);
+        font-weight: 600;
+        text-underline-offset: 3px;
+      }
+      button:focus-visible,
+      input:focus-visible,
+      select:focus-visible,
+      summary:focus-visible {
+        outline: 3px solid #df8755;
+        outline-offset: 2px;
+      }
+      .metrics {
+        display: grid;
+        grid-template-columns: 1.5fr repeat(3, 1fr);
+        gap: 12px;
+        margin: 16px 0;
+      }
+      .box {
+        padding: 19px 21px;
+        border: 1px solid var(--line);
+        border-radius: 14px;
+        background: white;
+      }
+      .box b {
+        font-size: 33px;
+        display: block;
+        letter-spacing: -0.04em;
+        line-height: 1.2;
+        margin-top: 4px;
+      }
+      .box span,
+      .box small {
+        color: var(--muted);
+        font-size: 14px;
+      }
+      .box small {
+        display: block;
+        margin-top: 5px;
+        font-size: 13px;
+      }
+      .ok {
+        color: var(--green);
+      }
+      .bad {
+        color: var(--red);
+      }
+      .metrics .highlight {
+        background: #e0f2e9;
+        border-color: #bdded0;
+      }
+      .metrics .highlight.bad {
+        background: #fff0eb;
+        border-color: #eec1b1;
+      }
+      .cover {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 24px;
+        margin: 17px 0 10px;
+      }
+      .bar {
+        height: 7px;
+        border-radius: 8px;
+        background: #e9eeeb;
+        overflow: hidden;
+        margin: 9px 0 4px;
+      }
+      .bar i {
+        display: block;
+        background: #418974;
+        height: 100%;
+        border-radius: 7px;
+      }
+      .cover > div:last-child .bar i {
+        background: #bf5c33;
+      }
+      .cover .row {
+        gap: 4px;
+        font-size: 14px;
+      }
+      .cover b {
+        font-size: 17px;
+        letter-spacing: -0.02em;
+      }
+      section {
+        margin-top: 27px;
+      }
+      .tools {
+        gap: 8px;
+        margin: 13px 0;
+      }
+      .tools input {
+        min-width: 190px;
+        flex: 1;
+      }
+      .tools select {
+        max-width: 100%;
+      }
+      .table {
+        background: #fff;
+        overflow: hidden;
+        border: 1px solid var(--line);
+        border-radius: 13px;
+      }
+      table {
+        border-collapse: collapse;
+        width: 100%;
+        font-size: 14px;
+        line-height: 1.45;
+      }
+      td,
+      th {
+        padding: 13px 16px;
+        border-bottom: 1px solid #e5eae6;
+        text-align: left;
+        vertical-align: top;
+      }
+      th {
+        background: #f0f3ef;
+        color: #50615a;
+        font-weight: 600;
+        font-size: 13px;
+      }
+      td:last-child,
+      th:last-child {
+        text-align: right;
+        white-space: nowrap;
+        font-variant-numeric: tabular-nums;
+      }
+      td:first-child {
+        width: 115px;
+      }
+      td:nth-child(2) {
+        width: 125px;
+      }
+      td:nth-child(3) {
+        width: 107px;
+      }
+      tbody tr:last-child td {
+        border-bottom: 0;
+      }
+      tbody tr:hover {
+        background: #fafbf8;
+      }
+      .pill {
+        font-weight: 600;
+        color: var(--green);
+        white-space: nowrap;
+        font-size: 13px;
+      }
+      .pill.fail {
+        color: var(--red);
+      }
+      .pill.skip {
+        color: #936012;
+      }
+      code {
+        font:
+          13px Consolas,
+          monospace;
+        display: inline-block;
+        color: #415766;
+        background: #edf2f6;
+        padding: 2px 6px;
+        border-radius: 5px;
+        margin: 0 3px 3px 0;
+        white-space: nowrap;
+      }
+      td .muted {
+        font-size: 12px;
+        display: block;
+        margin-top: 3px;
+        overflow-wrap: anywhere;
+      }
+      pre {
+        white-space: pre-wrap;
+        overflow-wrap: anywhere;
+        font-size: 12px;
+        color: var(--red);
+      }
+      summary {
+        cursor: pointer;
+        color: var(--green);
+        font-weight: 600;
+      }
+      details p {
+        margin-top: 10px;
+      }
+      .foot {
+        margin: 23px 0 0;
+      }
+      #empty {
+        padding: 30px;
+        text-align: center;
+      }
+      @media (max-width: 860px) {
+        .metrics,
+        .cover {
+          grid-template-columns: repeat(2, 1fr);
+        }
+        .nav {
+          padding: 12px 0;
+        }
+        .tools {
+          gap: 6px;
+        }
+        .tools button {
+          padding: 9px;
+        }
+        .tools input {
+          min-width: 50%;
+        }
+        td,
+        th {
+          padding: 11px;
+        }
+      }
+      @media (max-width: 650px) {
+        main {
+          padding-top: 22px;
+        }
+        .nav {
+          gap: 5px;
+        }
+        .nav time {
+          display: block;
+          width: 100%;
+          font-size: 12px;
+        }
+        .box {
+          padding: 14px;
+        }
+        .metrics {
+          gap: 7px;
+        }
+        .cover {
+          gap: 13px;
+        }
+        .row {
+          gap: 8px;
+        }
+        .tools input {
+          flex-basis: 100%;
+        }
+        thead {
+          display: none;
+        }
+        table,
+        tr,
+        tbody {
+          display: block;
+        }
+        tbody tr {
+          display: flex;
+          flex-wrap: wrap;
+          gap: 5px 10px;
+          padding: 14px;
+          border-bottom: 1px solid var(--line);
+        }
+        td,
+        td:first-child,
+        td:nth-child(2),
+        td:nth-child(3) {
+          border: 0;
+          padding: 0;
+          width: auto;
+          font-size: 13px;
+        }
+        td:nth-child(4) {
+          width: 100%;
+          order: 5;
+          font-size: 14px;
+        }
+        td:last-child {
+          margin-left: auto;
+          color: var(--muted);
+        }
+        code {
+          font-size: 12px;
+        }
+        .box b {
+          font-size: 26px;
+        }
+        .cover b {
+          font-size: 16px;
+        }
+      }
+      @media print {
+        @page {
+          size: A4;
+          margin: 13mm;
+        }
+        body {
+          background: white;
+        }
+        header {
+          background: white;
+          color: #17352d;
+        }
+        .nav {
+          min-height: 32px;
+        }
+        main,
+        .nav {
+          width: 100%;
+        }
+        main {
+          padding-top: 14px;
+        }
+        .pattern,
+        .tools,
+        button,
+        .print-hide {
+          display: none;
+        }
+        .box {
+          padding: 10px;
+        }
+        td,
+        th {
+          padding: 6px;
+          font-size: 10px;
+        }
+        td .muted,
+        code,
+        .pill {
+          font-size: 10px;
+        }
+        tr,
+        .box {
+          break-inside: avoid;
+        }
+        h1 {
+          font-size: 24px;
+        }
+        .metrics .box b {
+          font-size: 22px;
+        }
+        h2 {
+          font-size: 16px;
+        }
+        .cover {
+          gap: 10px;
+        }
+        .cover b {
+          font-size: 13px;
+        }
+        .cover .row,
+        .box span,
+        .muted,
+        .intro,
+        .foot,
+        .box small {
+          font-size: 11px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <div class="nav">
+        <div class="brand">
+          <svg
+            viewBox="0 0 48 40"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="4"
+            stroke-linejoin="round"
+            aria-hidden="true"
+          >
+            <path d="M2 34 18 6l8 14 6-10 14 24H2Z" />
+            <path d="m12 34 6-10 6 10m2-14 8 14" /></svg
+          >andesfest
+        </div>
+        <span>Arquitectura de Software · Ayacucho</span><time id="date"></time>
+      </div>
+    </header>
+    <div class="pattern"></div>
+    <main>
+      <div class="overline">Trabajo final · Criterio 5</div>
+      <div class="row">
+        <h1>Pruebas unitarias y de integración</h1>
+        <button id="print">Imprimir o guardar PDF</button>
+      </div>
+      <p class="intro" id="intro"></p>
+      <div class="metrics" id="metrics"></div>
+      <div class="box">
+        <div class="row">
+          <h2>Cobertura de líneas</h2>
+          <a class="print-hide" href="cobertura/index.html" id="coverageLink"
+            >Ver código por archivo ↗</a
+          >
+        </div>
+        <div class="cover" id="coverage"></div>
+        <p>
+          La cobertura indica qué líneas de código ejecutaron las pruebas. Una prueba aprobada verifica
+          solo el escenario descrito.
+        </p>
+      </div>
+      <section>
+        <div class="row">
+          <h2>Resultados por caso</h2>
+          <span class="muted" id="shown" role="status"></span>
+        </div>
+        <div class="tools">
+          <button data-kind="" aria-pressed="true">Todas</button>
+          <button data-kind="Unitaria" aria-pressed="false">Unitarias</button>
+          <button data-kind="Integración" aria-pressed="false">Integración</button>
+          <input
+            type="search"
+            id="search"
+            aria-label="Buscar por requisito o caso"
+            placeholder="Buscar por requisito, caso o archivo"
+          />
+          <select id="status" aria-label="Estado">
+            <option value="">Todos los estados</option>
+            <option value="passed">Aprobadas</option>
+            <option value="failed">Fallidas</option>
+            <option value="other">Omitidas</option>
+          </select>
+        </div>
+        <div class="table">
+          <table>
+            <thead>
+              <tr>
+                <th>Estado</th>
+                <th>Tipo</th>
+                <th>Requisito</th>
+                <th>Caso y archivo</th>
+                <th>Tiempo</th>
+              </tr>
+            </thead>
+            <tbody id="cases"></tbody>
+          </table>
+          <p id="empty" hidden>No hay casos que coincidan con estos filtros.</p>
+        </div>
+      </section>
+      <details class="box foot" open>
+        <summary>Entorno y límites de la ejecución</summary>
+        <p>
+          Las pruebas de integración del servidor usan Hono, el entorno local de Workers y recursos
+          temporales de D1 y R2. Cada caso del servidor aplica las migraciones SQL. Las pruebas de
+          interfaz usan React con datos locales y respuestas HTTP simuladas.
+        </p>
+        <p>
+          Se simulan los pagos, la facturación, el transporte, los mapas, el correo y la entrega de
+          mensajes de la cola. Los resultados no acreditan operaciones reales, carga con k6 ni recorridos
+          de extremo a extremo en un navegador.
+        </p>
+        <p>
+          Los códigos RF y RNF vinculan cada caso con el requisito que evalúa. La duración de una prueba
+          local no equivale al tiempo de respuesta en producción.
+        </p>
+      </details>
+      <p class="foot" id="tool"></p>
+    </main>
+    <script id="data" type="application/x-andesfest">
+      <!--RESULTS-->
+    </script>
+    <script>
+      const byId = (id) => document.getElementById(id)
+      const data = JSON.parse(byId('data').textContent)
+      const cases = data.tests
+      const count = (filter) => cases.filter(filter).length
+      const passed = count((t) => t.status === 'passed'),
+        failed = count((t) => t.status === 'failed')
+      const skipped = cases.length - passed - failed
+      const units = count((t) => t.kind === 'Unitaria')
+      const percentage = (n, d) =>
+        new Intl.NumberFormat('es-PE', { maximumFractionDigits: 2 }).format((100 * n) / d) + ' %'
+      const date = new Intl.DateTimeFormat('es-PE', {
+        dateStyle: 'long',
+        timeStyle: 'medium',
+        timeZone: 'America/Lima',
+      }).format(data.date)
+      byId('date').textContent = date + ' · Lima'
+      byId('intro').textContent =
+        (data.success ? 'Ejecución local satisfactoria. ' : 'La ejecución requiere revisión. ') +
+        new Set(cases.map((t) => t.path)).size +
+        ' archivos de pruebas. Los datos de desarrollo permanecen separados.'
+      const node = (tag, content, cls = '') => {
+        const e = document.createElement(tag)
+        if (content != null) e.textContent = content
+        if (cls) e.className = cls
+        return e
+      }
+      function metric(label, value, small, cls = '') {
+        const box = node('article', null, 'box ' + cls)
+        box.append(node('span', label), node('b', value), node('small', small))
+        byId('metrics').append(box)
+      }
+      metric(
+        'Pruebas aprobadas',
+        passed + ' / ' + cases.length,
+        skipped + ' omitidas',
+        'highlight ' + (data.success ? 'ok' : 'bad')
+      )
+      metric('Unitarias', units, 'Reglas y validaciones')
+      metric(
+        'Integración',
+        cases.length - units,
+        count((t) => t.path.endsWith('.tsx')) +
+          ' de React y ' +
+          count((t) => t.kind === 'Integración' && t.path.endsWith('.ts')) +
+          ' del servidor'
+      )
+      metric(
+        'Fallidas',
+        failed,
+        failed ? 'Ver detalle en la tabla' : 'Sin fallos registrados',
+        failed ? 'bad' : 'ok'
+      )
+      for (const c of data.coverage) {
+        const box = node('div'),
+          heading = node('div', null, 'row'),
+          bar = node('div', null, 'bar'),
+          fill = node('i')
+        heading.append(node('span', c.label), node('b', percentage(c.covered, c.total)))
+        fill.style.width = (100 * c.covered) / c.total + '%'
+        bar.append(fill)
+        box.append(heading, bar, node('small', c.covered + ' de ' + c.total + ' líneas'))
+        byId('coverage').append(box)
+      }
+      if (!data.coverage.length) {
+        byId('coverage').textContent = 'Sin datos de cobertura en esta ejecución.'
+        byId('coverageLink').hidden = true
+      }
+      const normalize = (s) =>
+        s
+          .toLowerCase()
+          .normalize('NFD')
+          .replace(/[\u0300-\u036f]/g, '')
+      const labels = { passed: '✓ Aprobada', failed: '× Fallida', other: '– Omitida' }
+      const list = cases.map((t) => ({
+        ...t,
+        codes: t.title.match(/RN?F-\d+/g) || [],
+        state: labels[t.status] ? t.status : 'other',
+      }))
+      list.sort(
+        (a, b) =>
+          Number(b.state === 'failed') - Number(a.state === 'failed') ||
+          String(a.codes[0]).localeCompare(String(b.codes[0])) ||
+          a.title.localeCompare(b.title, 'es')
+      )
+      let kind = ''
+      function refresh() {
+        const term = normalize(byId('search').value.trim())
+        const status = byId('status').value
+        const current = list.filter(
+          (t) =>
+            (!kind || t.kind === kind) &&
+            (!status || t.state === status) &&
+            normalize(t.title + ' ' + t.path).includes(term)
+        )
+        byId('cases').replaceChildren()
+        byId('shown').textContent = current.length + ' de ' + list.length + ' casos'
+        byId('empty').hidden = !!current.length
+        for (const t of current) {
+          const row = node('tr'),
+            tags = node('td')
+          for (const code of t.codes) tags.append(node('code', code))
+          const detail = node(
+            'td',
+            t.title.replace(/^RN?F-\d+( y RN?F-\d+)? · /, '').replace(' > ', ' · ')
+          )
+          detail.append(node('span', t.path, 'muted'))
+          if (t.detail) {
+            const error = node('details')
+            error.append(node('summary', 'Ver error'), node('pre', t.detail))
+            detail.append(error)
+          }
+          row.append(
+            node(
+              'td',
+              labels[t.state],
+              'pill ' + (t.state === 'failed' ? 'fail' : t.state === 'other' ? 'skip' : '')
+            ),
+            node('td', t.kind),
+            tags,
+            detail,
+            node('td', t.ms === null ? '—' : t.ms === 0 ? '< 1 ms' : t.ms + ' ms')
+          )
+          byId('cases').append(row)
+        }
+      }
+      for (const btn of document.querySelectorAll('[data-kind]'))
+        btn.addEventListener('click', () => {
+          kind = btn.dataset.kind
+          for (const b of document.querySelectorAll('[data-kind]'))
+            b.setAttribute('aria-pressed', String(b === btn))
+          refresh()
+        })
+      byId('status').addEventListener('change', refresh)
+      byId('search').addEventListener('input', refresh)
+      byId('print').addEventListener('click', () => window.print())
+      byId('tool').textContent =
+        'Vitest ' +
+        data.version +
+        ' · Istanbul · Para actualizar este informe ejecuta npm run test:report desde la carpeta del proyecto.'
+      refresh()
+    </script>
+  </body>
+</html>

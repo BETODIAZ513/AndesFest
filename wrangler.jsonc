@@ -1,0 +1,65 @@
+{
+  "$schema": "./node_modules/wrangler/config-schema.json",
+  "name": "andesfest-local",
+  "main": "./worker/index.ts",
+  "compatibility_date": "2026-07-01",
+  "compatibility_flags": ["nodejs_compat"],
+  "workers_dev": false,
+  "preview_urls": false,
+  "assets": { "not_found_handling": "single-page-application", "run_worker_first": ["/api/*"] },
+  "vars": {
+    "APP_MODE": "local",
+    "GOOGLE_CLIENT_ID": "449342015744-cl84io3at7cbopjh330sn9of1h9ni2os.apps.googleusercontent.com",
+  },
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "andesfest-local",
+      "database_id": "00000000-0000-4000-8000-000000000041",
+      "migrations_dir": "migrations",
+      "remote": false,
+    },
+  ],
+  "r2_buckets": [{ "binding": "MEDIA", "bucket_name": "andesfest-local-media", "remote": false }],
+  "triggers": { "crons": ["* * * * *"] },
+  "env": {
+    "web": {
+      "name": "andesfest-web",
+      "workers_dev": true,
+      "preview_urls": false,
+      "vars": {
+        "APP_MODE": "preview",
+        "GOOGLE_CLIENT_ID": "449342015744-cl84io3at7cbopjh330sn9of1h9ni2os.apps.googleusercontent.com"
+      },
+      "triggers": { "crons": [] },
+      "d1_databases": [{
+        "binding": "DB",
+        "database_name": "andesfest-web-db",
+        "database_id": "2ff2d0b2-b1c5-4446-9081-2e20dba25b78",
+        "migrations_dir": "migrations"
+      }],
+      "r2_buckets": [{ "binding": "MEDIA", "bucket_name": "andesfest-web-media" }]
+    },
+    "desarrollo": {
+      "name": "andesfest-dev-web",
+      "workers_dev": false,
+      "preview_urls": false,
+      "vars": {
+        "APP_MODE": "development",
+        "GOOGLE_CLIENT_ID": "449342015744-cl84io3at7cbopjh330sn9of1h9ni2os.apps.googleusercontent.com",
+      },
+      "triggers": { "crons": [] },
+      "d1_databases": [
+        {
+          "binding": "DB",
+          "database_name": "andesfest-dev-db",
+          "database_id": "18374c53-5532-4444-8cb1-3e18b5d5fb25",
+          "migrations_dir": "migrations",
+          "remote": true,
+        },
+      ],
+      "r2_buckets": [{ "binding": "MEDIA", "bucket_name": "andesfest-dev-media", "remote": true }],
+      "services": [{ "binding": "DISPATCHER", "service": "andesfest-dev-tareas", "remote": true }],
+    },
+  },
+}

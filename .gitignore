@@ -1,0 +1,14 @@
+node_modules/
+dist/
+.wrangler/
+.dev.vars*
+.env*
+*.log
+*.tsbuildinfo
+.vscode/
+.vs/
+obj/
+bin/
+TestResults/
+reportes/
+.DS_Store

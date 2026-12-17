@@ -1,0 +1,31 @@
+{
+  "$schema": "./node_modules/wrangler/config-schema.json",
+  "name": "andesfest-dev-tareas",
+  "main": "worker/background.ts",
+  "compatibility_date": "2026-07-01",
+  "workers_dev": false,
+  "preview_urls": false,
+  "routes": [],
+  "vars": { "APP_MODE": "development" },
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "andesfest-dev-db",
+      "database_id": "18374c53-5532-4444-8cb1-3e18b5d5fb25",
+      "migrations_dir": "migrations",
+    },
+  ],
+  "r2_buckets": [{ "binding": "MEDIA", "bucket_name": "andesfest-dev-media" }],
+  "queues": {
+    "producers": [{ "binding": "JOBS", "queue": "andesfest-dev-tareas" }],
+    "consumers": [
+      {
+        "queue": "andesfest-dev-tareas",
+        "max_batch_size": 2,
+        "max_batch_timeout": 1,
+        "max_retries": 3,
+        "retry_delay": 15,
+      },
+    ],
+  },
+}

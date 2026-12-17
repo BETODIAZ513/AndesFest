@@ -33,3 +33,11 @@ Con la aplicación local activa y k6 disponible en el PATH, abre otra terminal P
 La ejecución local desde VS Code alcanzó 20 usuarios virtuales y registró 1.376 solicitudes sin errores HTTP. El percentil 95 fue de 187,72 ms. Estos resultados corresponden a consultas de lectura de la API local.
 
 [Captura de VS Code](docs/k6/VSCode-k6.jpg) · [Métricas de k6](docs/k6/vsc.json)
+
+## Integración y despliegue continuos
+
+[GitHub Actions](https://github.com/BETODIAZ513/AndesFest/actions/workflows/andesfest.yml) comprueba TypeScript, ejecuta las pruebas unitarias y de integración y compila la web al recibir cambios en main o solicitudes de incorporación. La compilación se guarda durante siete días.
+
+Solo main puede desplegar el artefacto aprobado en el Worker andesfest-web. Configura en Actions la variable CLOUDFLARE_ACCOUNT_ID y el secreto CLOUDFLARE_API_TOKEN con edición de Workers Scripts. Si falta el secreto, el flujo avisa y omite el despliegue y su verificación. Tras configurarlo, ejecuta Run workflow en main. La verificación comprueba la versión de la portada y la respuesta del catálogo.
+
+Los cambios de esquema de D1 requieren una migración independiente antes de publicar código que los necesite. Playwright y k6 se ejecutan por separado.

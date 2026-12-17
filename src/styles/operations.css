@@ -321,6 +321,48 @@
 .eventrow .row {
   gap: 8px;
 }
+.agenda-months {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 24px;
+}
+.agenda-months button {
+  padding: 9px 15px;
+  border-radius: 22px;
+  background: var(--sand);
+  border: 1px solid var(--line);
+  font-size: 14px;
+  font-weight: 700;
+}
+.agenda-months button::first-letter {
+  text-transform: uppercase;
+}
+.agenda-months button:hover,
+.agenda-months button[aria-pressed='true'] {
+  background: var(--purple);
+  color: white;
+}
+.agenda-grid .eventrow {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 18px;
+  padding: 0 0 20px;
+  overflow: hidden;
+}
+.agenda-grid .eventrow > img {
+  aspect-ratio: 1.58;
+  height: auto;
+  max-height: 310px;
+  border-radius: 0;
+}
+.agenda-grid .eventrow > .stack {
+  padding: 0 20px;
+}
+.agenda-grid .eventrow > .btn {
+  margin: auto 20px 0;
+}
 .calendar-layout {
   display: grid;
   grid-template-columns: 335px minmax(0, 1fr);

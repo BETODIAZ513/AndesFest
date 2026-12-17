@@ -17,6 +17,8 @@ Abre [AndesFest local](http://127.0.0.1:5173). El arranque aplica las migracione
 
 Para ampliar la base local después de aplicar las migraciones, ejecuta `npm run db:coleccion`. Añade 48 productos ficticios con imágenes ilustrativas generadas por IA y cinco categorías. Puede repetirse sin restablecer existencias ni sustituir fichas editadas.
 
+Con `npm run db:agenda` se agregan seis ferias con puestos, nueve talleres y tres exposiciones de ejemplo de enero a junio de 2027. La programación es ficticia y las imágenes son ilustraciones generadas por IA. Se recomienda cargar primero la colección para ver productos en todas las tiendas.
+
 ## Pruebas
 
 | Comando | Alcance |

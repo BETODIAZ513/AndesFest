@@ -15,12 +15,13 @@ import {
 } from 'lucide-react'
 import { api, Remote, useAction, useData, useSelection, useViewer } from '../api'
 import { type Product, type Activity, type Shop, money, slotTime } from '../../shared/model'
-import { Page, Notice, Badge, Forward, ProductCard, Button, Quantity, Empty } from '../ui'
+import { Page, Notice, Badge, Forward, ProductCard, Button, Quantity, Empty, ActivityCard } from '../ui'
 
 export function Home() {
   const products = useData<Product[]>('/products'),
     events = useData<Activity[]>('/events')
   const fair = events.data?.find((e) => e.kind === 'feria')
+  const upcoming = events.data?.filter((e) => e.slot !== fair?.slot).slice(0, 3)
   const selected = products.data?.find((p) => p.id === 'wayra')
   const categories = useSelection().data?.categories.filter((c) => c.scope === 'product')
   const collection = products.data?.slice(4, 16)
@@ -118,6 +119,19 @@ export function Home() {
             </div>
           </div>
           <Photo loading="lazy" src={fair.photo} alt={fair.place} />
+        </section>
+      )}
+      {upcoming && upcoming.length > 0 && (
+        <section>
+          <div className="section-head">
+            <h2>Próximas actividades</h2>
+            <Forward to="/agenda?vista=calendario">Abrir calendario</Forward>
+          </div>
+          <div className="cards agenda-grid">
+            {upcoming.map((activity) => (
+              <ActivityCard key={activity.slot} a={activity} />
+            ))}
+          </div>
         </section>
       )}
       {collection && collection.length > 0 && (

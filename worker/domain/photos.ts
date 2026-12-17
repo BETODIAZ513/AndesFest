@@ -11,6 +11,11 @@ const publicPhotos = new Set([
      ramo llama primavera gotas luz torito vuelo faja cuchara roseton amapola espejo`
     .split(/\s+/)
     .map((slug) => '/piezas/' + slug + '.webp'),
+  ...`manos-huamanga flores-hilo cajas-historias torno-rojo color-carnaval telar-wari
+     barro-quinua plata-hilos piedra-luz aves-mate cesto-espiral fibras-santa-ana
+     colibri-cedro paisaje-telar noche-oficios tintes-cochinilla abrigo-andino pincel-azul`
+    .split(/\s+/)
+    .map((slug) => '/agenda-fotos/' + slug + '.webp'),
 ])
 
 export const photo = z

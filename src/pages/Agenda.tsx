@@ -49,7 +49,8 @@ export function Agenda() {
   const month = /^\d{4}-(0[1-9]|1[0-2])$/.test(value('mes')) ? value('mes') : ''
   function goToMonth(ym: string) {
     const x = new URLSearchParams(params)
-    x.set('mes', ym)
+    if (ym) x.set('mes', ym)
+    else x.delete('mes')
     x.delete('dia')
     set(x, { replace: true })
   }
@@ -71,7 +72,7 @@ export function Agenda() {
   return (
     <Page
       title="Agenda de ferias y talleres"
-      info="Encuentros, demostraciones gratuitas y sesiones de oficio con reserva previa."
+      info="Explora ferias, talleres y exposiciones en Ayacucho. Elige una fecha para conocer los horarios y reservar tu lugar."
       actions={
         <div className="tabs">
           <button className={!calendar ? 'selected' : ''} onClick={() => update('vista', '')}>
@@ -140,13 +141,17 @@ export function Agenda() {
       <Remote query={events}>
         {(rows) => {
           const list = rows.filter(match)
+          const months = Array.from(new Set(rows.map((a) => localISO(a.starts).slice(0, 7))))
           const visibleMonth =
             day.slice(0, 7) || month || localISO(list[0]?.starts || Date.now() / 1000).slice(0, 7)
           const shown = list.filter((a) => {
             const from = localISO(a.starts).slice(0, 10),
               to = localISO(a.ends - 1).slice(0, 10)
             if (day) return from <= day && to >= day
-            return !calendar || (from.slice(0, 7) <= visibleMonth && to.slice(0, 7) >= visibleMonth)
+            return (
+              (!calendar && !month) ||
+              (from.slice(0, 7) <= visibleMonth && to.slice(0, 7) >= visibleMonth)
+            )
           })
           return (
             <div className={calendar ? 'calendar-layout' : ''}>
@@ -160,6 +165,21 @@ export function Agenda() {
                 />
               )}
               <div>
+                {!calendar && (months.length > 1 || month) && (
+                  <div className="agenda-months" role="group" aria-label="Filtrar por mes">
+                    <button aria-pressed={!month && !day} onClick={() => goToMonth('')}>
+                      Todos los meses
+                    </button>
+                    {months.map((ym) => (
+                      <button key={ym} aria-pressed={month === ym} onClick={() => goToMonth(ym)}>
+                        {stamp(Date.parse(ym + '-01T12:00:00Z') / 1000, {
+                          month: 'long',
+                          year: 'numeric',
+                        })}
+                      </button>
+                    ))}
+                  </div>
+                )}
                 <div className="row apart toolbar">
                   <strong>
                     {shown.length} {shown.length === 1 ? 'actividad' : 'actividades'}
@@ -169,7 +189,7 @@ export function Agenda() {
                   </button>
                 </div>
                 {shown.length ? (
-                  <div className="stack">
+                  <div className={calendar ? 'stack' : 'cards agenda-grid'}>
                     {shown.map((e) => (
                       <ActivityCard key={e.slot} a={e} />
                     ))}

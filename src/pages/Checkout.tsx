@@ -417,15 +417,17 @@ export function Payment() {
               )}
               {(review || pending) && user?.id === o.buyer ? (
                 <>
-                  {review && <Notice text="Tu reserva sigue activa mientras revisamos el pago." />}
+                  {review && <Notice text="Tu reserva sigue activa mientras revisamos el pago. No vuelvas a pagar." />}
                   {review && (
                     <Button busy={action.pending} onClick={() => outcome('check')}>
                       Consultar estado
                     </Button>
                   )}
-                  <Button busy={action.pending} onClick={() => outcome('approved')}>
-                    {import.meta.env.ANDESFEST_WEB ? 'Confirmar reserva' : review ? 'Resolver como aprobado' : 'Simular pago de ' + money(o.amount)}
-                  </Button>
+                  {(!review || !import.meta.env.ANDESFEST_WEB) && (
+                    <Button busy={action.pending} onClick={() => outcome('approved')}>
+                      {import.meta.env.ANDESFEST_WEB ? 'Confirmar reserva' : review ? 'Resolver como aprobado' : 'Simular pago de ' + money(o.amount)}
+                    </Button>
+                  )}
                   {!import.meta.env.ANDESFEST_WEB && (<div className="actions">
                     <Button
                       className="outline"
